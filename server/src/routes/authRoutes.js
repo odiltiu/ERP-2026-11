@@ -8,7 +8,7 @@ const router = express.Router();
 const generateToken = (user) => {
   return jwt.sign(
     { id: user._id, email: user.email, role: user.role, firstname: user.firstname },
-    process.env.JWT_SECRET || "najot_talim_secret_key_2026",
+    process.env.JWT_SECRET,
     { expiresIn: "7d" }
   );
 };

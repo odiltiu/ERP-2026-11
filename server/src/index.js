@@ -21,6 +21,10 @@ if (!MONGO_URI) {
   console.error("MONGO_URI topilmadi: server/.env fayliga MONGO_URI ni yozing (namuna: server/.env.example)");
   process.exit(1);
 }
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET topilmadi: server/.env fayliga JWT_SECRET ni yozing (namuna: server/.env.example)");
+  process.exit(1);
+}
 
 app.use(cors());
 app.use(express.json());

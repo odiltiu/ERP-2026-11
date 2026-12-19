@@ -19,7 +19,7 @@ export const protect = async (req, res, next) => {
 
     const decoded = jwt.verify(
       token,
-      process.env.JWT_SECRET || "najot_talim_secret_key_2026"
+      process.env.JWT_SECRET
     );
     req.user = decoded;
     next();
