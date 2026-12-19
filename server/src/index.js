@@ -16,9 +16,11 @@ dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const MONGO_URI =
-  process.env.MONGO_URI ||
-  "mongodb+srv://odiltiu_db_user:C0gKPZsy4RzF5GZX@cluster0.g1tnb9m.mongodb.net/najot-talim?retryWrites=true&w=majority";
+const MONGO_URI = process.env.MONGO_URI;
+if (!MONGO_URI) {
+  console.error("MONGO_URI topilmadi: server/.env fayliga MONGO_URI ni yozing (namuna: server/.env.example)");
+  process.exit(1);
+}
 
 app.use(cors());
 app.use(express.json());
